@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#define GROESSE 13
+#define GROESSE 31
 
 struct Ort {
     char name[40];
