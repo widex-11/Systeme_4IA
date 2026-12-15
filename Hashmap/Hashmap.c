@@ -21,12 +21,16 @@ void hm_init(struct Hashmap *hm) {
     }
 }
 
-int64_t hm_hash(const char *key) {
+int64_t hm_summe(const char *key) {
     int64_t summe = 0;
     for (int64_t i = 0; key[i] != '\0'; i++) {
         summe += tolower((unsigned char)key[i]);
     }
-    return summe % GROESSE;
+    return summe;
+}
+
+int64_t hm_hash(const char *key) {
+    return hm_summe(key) % GROESSE;
 }
 
 int64_t hm_einfuegen(struct Hashmap *hm, struct Ort ort) {

@@ -7,6 +7,7 @@
 
 struct Ort {
     char name[40];
+    char name_it[40];
     int64_t postleitzahl;
     int64_t einwohner;
     int64_t hoehe;
@@ -25,6 +26,7 @@ struct Hashmap {
 };
 
 void hm_init(struct Hashmap *hm);
+int64_t hm_summe(const char *key);
 int64_t hm_hash(const char *key);
 int64_t hm_einfuegen(struct Hashmap *hm, struct Ort ort);
 void hm_ausgeben(const struct Hashmap *hm);
