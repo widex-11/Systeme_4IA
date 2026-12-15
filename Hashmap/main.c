@@ -11,6 +11,17 @@ void leeren(void) {
 #endif
 }
 
+void banner(void) {
+    printf(" _   _    _    ____  _   _ __  __    _    ____\n");
+    printf("| | | |  / \\  / ___|| | | |  \\/  |  / \\  |  _ \\\n");
+    printf("| |_| | / _ \\ \\___ \\| |_| | |\\/| | / _ \\ | |_) |\n");
+    printf("|  _  |/ ___ \\ ___) |  _  | |  | |/ ___ \\|  __/\n");
+    printf("|_| |_/_/   \\_\\____/|_| |_|_|  |_/_/   \\_\\_|\n");
+    printf("            S U E D T I R O L\n");
+    printf("                      created by Maxi\n");
+    printf("\n");
+}
+
 void zeile_lesen(char *text, int64_t groesse) {
     if (fgets(text, (int)groesse, stdin) == NULL) {
         text[0] = '\0';
@@ -325,8 +336,6 @@ int main(void) {
         {"Wengen", "La Valle", 39030, 1400, 1350, "Pustertal", "ladinisch"},
         {"Wolkenstein in Groeden", "Selva di Val Gardena", 39048, 2700, 1563, "Salten-Schlern", "ladinisch"}
     };
-
-
     int64_t anzahl = sizeof(gemeinden) / sizeof(gemeinden[0]);
     struct Hashmap hm;
     hm_init(&hm);
@@ -335,7 +344,7 @@ int main(void) {
     }
     while (1) {
         leeren();
-        printf("=== Hashmap Suedtirol ===\n\n");
+        banner();
         printf("[1] Exit  [2] Eintraege ansehen  [3] Suchen  [4] Loeschen\n");
         printf("[5] Einfuegen  [6] Alle ausgeben  [7] Statistik\n\n");
         int64_t wahl = zahl_lesen("Auswahl: ");
